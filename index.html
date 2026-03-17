@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew Haven - Artisan Coffee Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6f4e37;
+            --secondary: #d4a574;
+            --accent: #f4e4bc;
+            --dark: #2c1810;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: var(--dark);
+        }
+
+        /* Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .cta-btn {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(212, 165, 116, 0.4);
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%236f4e37" width="1200" height="800"/><circle fill="%23d4a574" opacity="0.8" cx="200" cy="200" r="150"/><circle fill="%23f4e4bc" opacity="0.6" cx="800" cy="400" r="120"/><rect fill="%232c1810" opacity="0.3" x="900" y="600" width="300" height="200"/></svg>');
+            color: white;
+            padding: 140px 2rem 2rem;
+            gap: 4rem;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 500px;
+        }
+
+        /* Menu Section */
+        .menu {
+            padding: 100px 2rem;
+            background: var(--accent);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-content {
+            padding: 1.5rem;
+        }
+
+        .menu-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        /* Location & Hours */
+        .location {
+            padding: 100px 2rem;
+            background: var(--primary);
+            color: white;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hours-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Reservation */
+        .reservation {
+            padding: 100px 2rem;
+            background: var(--dark);
+            color: white;
+        }
+
+        .reservation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-control {
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* MEDIA QUERIES */
+        @media (max-width: 768px) {
+            nav { 
+                grid-template-columns: 1fr; 
+                text-align: center;
+                padding: 1rem;
+            }
+            .nav-links { display: none; }
+            
+            .hero { 
+                grid-template-columns: 1fr; 
+                text-align: center; 
+                padding: 140px 1rem 2rem;
+            }
+            
+            .hero-buttons { grid-template-columns: 1fr; }
+            
+            .menu-grid { grid-template-columns: 1fr; }
+            .location-grid, .reservation-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .hours-list { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .menu, .location, .reservation { padding: 60px 1rem; }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="bi bi-cup-hot"></i> Brew Haven
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#location">Visit</a></li>
+                <li><a href="#reservation">Reserve</a></li>
+            </ul>
+            <a href="#reservation" class="cta-btn">Book Table</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Artisan Coffee<br>Experiences</h1>
+            <p>Discover our carefully crafted coffees at Kabankalan City. Every cup tells a story. </p>
+            <div class="hero-buttons">
+                <a href="#menu" class="cta-btn" style="background: var(--secondary);">View Menu</a>
+                <a href="#reservation" class="cta-btn" style="background: transparent; border: 2px solid white; color: white;">Reserve</a>
+            </div>
+        </div>
+        <div style="text-align: center;">
+            <i class="bi bi-cup-hot-fill" style="font-size: 12rem; opacity: 0.8;"></i>
+        </div>
+    </section>
+
+    <section id="menu" class="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Menu</h2>
+                <p>Signature drinks made with love and precision</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div style="background: linear-gradient(45deg, var(--primary), var(--secondary)); height: 200px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-cup-straw" style="font-size: 4rem; color: white;"></i>
+                    </div>
+                    <div class="menu-content">
+                        <h3>Caramel Macchiato</h3>
+                        <p>Espresso with steamed milk, vanilla syrup, and caramel drizzle.</p>
+                        <div class="menu-price">P79.00</div>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div style="background: linear-gradient(45deg, #8b4513, var(--primary)); height: 200px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-cup-fill" style="font-size: 4rem; color: white;"></i>
+                    </div>
+                    <div class="menu-content">
+                        <h3>Cappuccino</h3>
+                        <p>With equal parts espresso, steamed milk, and milk foam.</p>
+                        <div class="menu-price">P79.00</div>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div style="background: linear-gradient(45deg, var(--secondary), #daa520); height: 200px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-heart-fill" style="font-size: 4rem; color: white;"></i>
+                    </div>
+                    <div class="menu-content">
+                        <h3>Americano</h3>
+                        <p>Espresso diluted with hot water, giving it a similar strength to brewed coffee.</p>
+                        <div class="menu-price">P59.00</div>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div style="background: linear-gradient(45deg, #654321, var(--dark)); height: 200px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-lightning-fill" style="font-size: 4rem; color: white;"></i>
+                    </div>
+                    <div class="menu-content">
+                        <h3>Affogato</h3>
+                        <p>A shot of espresso over a scoop of vanilla ice cream</p>
+                        <div class="menu-price">P89.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="location" class="location">
+        <div class="container">
+            <div class="location-grid">
+                <div>
+                    <h2 style="font-size: 3rem; margin-bottom: 1rem;">Visit Us</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Brgy Talubangi, Kabankalan City • Open Daily</p>
+                    <div class="hours-list">
+                        <div><strong>Mon-Fri</strong><br>7AM - 7PM</div>
+                        <div><strong>Sat-Sun</strong><br>8AM - 8PM</div>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="bi bi-geo-alt-fill" style="font-size: 8rem; opacity: 0.8; margin-bottom: 1rem; display: block;"></i>
+                    <div style="font-size: 1.5rem;">Free Parking Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reservation" class="reservation">
+        <div class="container">
+            <div class="reservation-grid">
+                <div>
+                    <h2>Reserve Your Spot</h2>
+                    <p>Book a table for your coffee experience</p>
+                </div>
+                <form class="form-group">
+                    <input type="text" class="form-control" placeholder="Full Name" required>
+                    <input type="tel" class="form-control" placeholder="Phone Number" required>
+                    <input type="email" class="form-control" placeholder="Email Address" required>
+                    <input type="date" class="form-control" required>
+                    <input type="time" class="form-control" required>
+                    <select class="form-control">
+                        <option>Number of People</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3-4</option>
+                        <option>5+</option>
+                    </select>
+                    <button type="submit" class="cta-btn" style="background: var(--secondary); color: var(--primary); border: none; padding: 1.2rem; font-size: 1.1rem;">Reserve Table</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
